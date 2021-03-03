@@ -14,24 +14,23 @@
 ```
 {
   'accessToekn': string (貸す人のアクセストークン),
-  'content': string (貸すもの),
+  'content': string (貸したもの),
   'deadline': Datetime (期限)
 }
 ```
 ```
 {
-  'lendingId': int (貸出id)
+  'lendingId': int (作成された貸出id)
 }
 ```
 
 ## 借りた人登録
-- `/lending`
+- `/lending/{貸出id<string>}`
 - PUT
-- lendingIdで指定された貸出情報に借りた人(アクセストークンから取得)を紐付ける.
+- 貸出idで指定された貸出情報に、借りた人(アクセストークンから取得)を紐付ける.
 ```
 {
-  'accessToken': string (借りる人のアクセストークン),
-  'lendingid': string (貸出id)
+  'accessToken': string (借りた人のアクセストークン),
 }
 ```
 ```
@@ -44,7 +43,7 @@
 ```
 
 ## 貸したもの一覧取得
-- `/lending`
+- `/owner/lending`
 - GET
 - あるユーザの貸したものの一覧を取得する
 ```
@@ -54,15 +53,20 @@
 ```
 ```
 {
-  'list': {
-            ...LendInfo, 
-            'borrowerName': string (借りた人の名前)
-          }[]
+  'lendingList': [
+                 {
+                   'lendingId': int (貸出id),
+                   'content': string (貸したもの),
+                   'deadline': Datetime (期限),
+                   'borrowerName': string (借りた人の名前)
+                 },
+                 ...
+                 ]
 }
 ```
 
 ## 借りたもの一覧取得
-- `/lending`
+- `/borrower/lending`
 - GET
 - あるユーザの借りたものの一覧を取得する
 ```
@@ -72,25 +76,33 @@
 ```
 ```
 {
-  'list': {
-            ...LendInfo, 
-            'borrowerName': string (借りた人の名前)
-          }[]
+  'lendingList': [
+                 {
+                   'lendingId': int (貸出id),
+                   'content': string (貸したもの),
+                   'deadline': Datetime (期限),
+                   'ownerName': string (貸した人の名前)
+                 },
+                 ...
+                 ]
 }
 ```
 
 ## 返却報告
-- `/lending/return`
-- PUT
-- 貸出情報のステータスを返却済みにする
+- `/lending/{貸出id}`
+- DELETE
+- 貸出情報のステータスを返却済みにする。アクセストークンから取得したユーザと、貸出idで指定された貸出情報のownerIdのユーザが一致するか検証する。
 ```
 {
-  'ledingId': int (貸出id)
+  'accessToken': string (アクセストークン),
 }
 ```
 ```
 {
-  'lendInfo': LendInfo
+  'lendingId': int (貸出id),
+  'borrowerName': string (借りた人の名前),
+  'content': string (貸すもの),
+  'deadline': Datetime (期限)
 }
 ```
 
@@ -104,18 +116,4 @@
 ```
 ```
 
-```
-
-
-# カスタムオブジェクト
-貸出情報
-```
-LendInfo
-{
-  'lendingId': int (貸出id),
-  'ownerId': int (貸した人のid),
-  'borrowerId': int (借りた人のid),
-  'content': string (貸すもの),
-  'deadline': Datetime (期限)
-}
 ```
