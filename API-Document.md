@@ -1,5 +1,8 @@
+`https://sotesote.tk`にAPIサーバーをホストしています。
+Docker使える人はローカルでコンテナ起動すれば`http://localhost`にホストされます。
+
 # フォーマット
-- URL(`https://sotesote.tk/api/`以下の相対パス)
+- URL(`/api/`以下の相対パス、モックのエンドポイントは`/mock/`の相対パス)
 - Method
 - 説明
 - Request
