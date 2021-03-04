@@ -1,5 +1,5 @@
 # フォーマット
-- URL
+- URL(`https://sotesote.tk/api/`以下の相対パス)
 - Method
 - 説明
 - Request
