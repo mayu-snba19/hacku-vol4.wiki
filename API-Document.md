@@ -15,8 +15,9 @@ Docker使える人はローカルでコンテナ起動すれば`http://localhost
 - POST
 - 貸す人が貸出情報の登録をする。
 ```
+Authorization: Bearer <貸す人のアクセストークン>
+
 {
-  'accessToekn': string (貸す人のアクセストークン),
   'content': string (貸したもの),
   'deadline': Datetime (期限)
 }
@@ -32,9 +33,7 @@ Docker使える人はローカルでコンテナ起動すれば`http://localhost
 - PUT
 - 貸出idで指定された貸出情報に、借りた人(アクセストークンから取得)を紐付ける.
 ```
-{
-  'accessToken': string (借りた人のアクセストークン),
-}
+Authorization: Bearer <貸す人のアクセストークン>
 ```
 ```
 {
@@ -50,9 +49,7 @@ Docker使える人はローカルでコンテナ起動すれば`http://localhost
 - GET
 - あるユーザの貸したものの一覧を取得する
 ```
-{
-  'accessToekn': string (アクセストークン)
-}
+Authorization: Bearer <貸す人のアクセストークン>
 ```
 ```
 {
@@ -73,9 +70,7 @@ Docker使える人はローカルでコンテナ起動すれば`http://localhost
 - GET
 - あるユーザの借りたものの一覧を取得する
 ```
-{
-  'accessToekn': string (アクセストークン)
-}
+Authorization: Bearer <貸す人のアクセストークン>
 ```
 ```
 {
@@ -96,9 +91,7 @@ Docker使える人はローカルでコンテナ起動すれば`http://localhost
 - DELETE
 - 貸出情報のステータスを返却済みにする。アクセストークンから取得したユーザと、貸出idで指定された貸出情報のownerIdのユーザが一致するか検証する。
 ```
-{
-  'accessToken': string (アクセストークン),
-}
+Authorization: Bearer <貸す人のアクセストークン>
 ```
 ```
 {
