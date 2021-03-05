@@ -33,7 +33,7 @@ Authorization: Bearer <貸す人のアクセストークン>
 - PUT
 - 貸出idで指定された貸出情報に、借りた人(アクセストークンから取得)を紐付ける.
 ```
-Authorization: Bearer <貸す人のアクセストークン>
+Authorization: Bearer <借りた人のアクセストークン>
 ```
 ```
 {
@@ -49,7 +49,7 @@ Authorization: Bearer <貸す人のアクセストークン>
 - GET
 - あるユーザの貸したものの一覧を取得する
 ```
-Authorization: Bearer <貸す人のアクセストークン>
+Authorization: Bearer <貸した人のアクセストークン>
 ```
 ```
 {
@@ -70,7 +70,7 @@ Authorization: Bearer <貸す人のアクセストークン>
 - GET
 - あるユーザの借りたものの一覧を取得する
 ```
-Authorization: Bearer <貸す人のアクセストークン>
+Authorization: Bearer <借りた人のアクセストークン>
 ```
 ```
 {
@@ -91,7 +91,7 @@ Authorization: Bearer <貸す人のアクセストークン>
 - DELETE
 - 貸出情報のステータスを返却済みにする。アクセストークンから取得したユーザと、貸出idで指定された貸出情報のownerIdのユーザが一致するか検証する。
 ```
-Authorization: Bearer <貸す人のアクセストークン>
+Authorization: Bearer <貸した人のアクセストークン>
 ```
 ```
 {
