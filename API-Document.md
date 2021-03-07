@@ -25,7 +25,7 @@ Authorization: Bearer <貸す人のアクセストークン>
 ```
 ```
 {
-  'lendingId': int (作成された貸出id)
+  'lending_id': int (作成された貸出id)
 }
 ```
 
@@ -38,10 +38,10 @@ Authorization: Bearer <借りた人のアクセストークン>
 ```
 ```
 {
-  'lendingId': int (貸出id),
+  'lending_id': int (貸出id),
   'content': string (借りたもの),
   'deadline': Datetime (期限),
-  'ownerName': string (貸した人の名前)
+  'owner_name': string (貸した人の名前)
 }
 ```
 
@@ -54,12 +54,12 @@ Authorization: Bearer <貸した人のアクセストークン>
 ```
 ```
 {
-  'lendingList': [
+  'lending_list': [
                  {
-                   'lendingId': int (貸出id),
+                   'lending_id': int (貸出id),
                    'content': string (貸したもの),
                    'deadline': Datetime (期限),
-                   'borrowerName': string (借りた人の名前)
+                   'borrower_name': string (借りた人の名前)
                  },
                  ...
                  ]
@@ -75,12 +75,12 @@ Authorization: Bearer <借りた人のアクセストークン>
 ```
 ```
 {
-  'lendingList': [
+  'lending_list': [
                  {
-                   'lendingId': int (貸出id),
+                   'lending_id': int (貸出id),
                    'content': string (貸したもの),
                    'deadline': Datetime (期限),
-                   'ownerName': string (貸した人の名前)
+                   'owner_name': string (貸した人の名前)
                  },
                  ...
                  ]
@@ -96,8 +96,8 @@ Authorization: Bearer <貸した人のアクセストークン>
 ```
 ```
 {
-  'lendingId': int (貸出id),
-  'borrowerName': string (借りた人の名前),
+  'lending_id': int (貸出id),
+  'borrower_name': string (借りた人の名前),
   'content': string (貸すもの),
   'deadline': Datetime (期限)
 }
@@ -149,7 +149,7 @@ Authorization: Bearer <ユーザーのアクセストークン>
 ```
 ```
 {
-  'wantToBorrowId: int (追加された借りたいもののid)
+  'want_to_borrow_id: int (追加された借りたいもののid)
 }
 ```
 
@@ -164,7 +164,7 @@ Authorization: Bearer <ユーザーのアクセストークン>
 ```
 ```
 {
-  'wantToBorrowList: [
+  'want_to_borrow_list: [
     {
       'id': int (借りたいもののid),
       'content': string (借りたいもの)
