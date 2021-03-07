@@ -10,7 +10,8 @@ Docker使える人はローカルでコンテナ起動すれば`http://localhost
 
 
 # エンドポイント
-## 貸出登録
+## 貸出系
+### 貸出登録
 - `/lending`
 - POST
 - 貸す人が貸出情報の登録をする。
@@ -28,7 +29,7 @@ Authorization: Bearer <貸す人のアクセストークン>
 }
 ```
 
-## 借りた人登録
+### 借りた人登録
 - `/lending/{貸出id<string>}`
 - PUT
 - 貸出idで指定された貸出情報に、借りた人(アクセストークンから取得)を紐付ける.
@@ -44,7 +45,7 @@ Authorization: Bearer <借りた人のアクセストークン>
 }
 ```
 
-## 貸したもの一覧取得
+### 貸したもの一覧取得
 - `/owner/lending`
 - GET
 - あるユーザの貸したものの一覧を取得する
@@ -65,7 +66,7 @@ Authorization: Bearer <貸した人のアクセストークン>
 }
 ```
 
-## 借りたもの一覧取得
+### 借りたもの一覧取得
 - `/borrower/lending`
 - GET
 - あるユーザの借りたものの一覧を取得する
@@ -86,7 +87,7 @@ Authorization: Bearer <借りた人のアクセストークン>
 }
 ```
 
-## 返却報告
+### 返却報告
 - `/lending/{貸出id}`
 - DELETE
 - 貸出情報のステータスを返却済みにする。アクセストークンから取得したユーザと、貸出idで指定された貸出情報のownerIdのユーザが一致するか検証する。
@@ -102,6 +103,91 @@ Authorization: Bearer <貸した人のアクセストークン>
 }
 ```
 
+## フレンド系
+### フレンド登録
+- `/friend`
+- POST
+- 二人のユーザーをフレンド登録する
+```
+Authorization: Bearer <ユーザー1のアクセストークン>,<ユーザー2のアクセストークン>
+{
+}
+```
+```
+{
+  'user_name_1': string (ユーザー1の名前),
+  'user_name_2': string (ユーザー2の名前)
+}
+```
+
+### フレンド解除
+- `/friend`
+- DELETE
+- フレンド登録を解除する
+```
+Authorization: Bearer <ユーザー1のアクセストークン>,<ユーザー2のアクセストークン>
+{
+}
+```
+```
+{
+  'user_name_1': string (ユーザー1の名前),
+  'user_name_2': string (ユーザー2の名前)
+}
+```
+
+## 借りたいものリスト系
+### 借りたいものを登録
+- `/want-to-borrow`
+- POST
+- ユーザーの借りたいものリストに項目を追加する
+```
+Authorization: Bearer <ユーザーのアクセストークン>
+{
+  content: string (借りたいもの)
+}
+```
+```
+{
+  'wantToBorrowId: int (追加された借りたいもののid)
+}
+```
+
+### 借りたいものリストを取得
+- `/want-to-borrow`
+- GET
+- 指定されたユーザーの借りたいものリストを取得する
+```
+Authorization: Bearer <ユーザーのアクセストークン>
+{
+}
+```
+```
+{
+  'wantToBorrowList: [
+    {
+      'id': int (借りたいもののid),
+      'content': string (借りたいもの)
+    },
+    ...
+  ]
+}
+```
+
+### 借りたいもの削除
+- `/want-to-borrow/<借りたいもののid>`
+- DELETE
+- 借りたいものリストから指定した項目を削除する
+```
+Authorization: Bearer <ユーザーのアクセストークン>
+{
+}
+```
+```
+{
+  'content': string (削除された借りたいもの)
+}
+```
 
 # エンドポイント(bot)
 - `/bot/~~~`
