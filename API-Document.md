@@ -109,32 +109,36 @@ Authorization: Bearer <貸した人のアクセストークン>
 - POST
 - 二人のユーザーをフレンド登録する
 ```
-Authorization: Bearer <ユーザー1のアクセストークン>,<ユーザー2のアクセストークン>
+Authorization: Bearer <エンドポイントを叩くユーザーのアクセストークン>
 {
+  'friend_id': str (エンドポイントを叩くユーザーに自分のuser_idを送ったユーザーのid)
 }
 ```
 ```
 {
-  'user_name_1': string (ユーザー1の名前),
-  'user_name_2': string (ユーザー2の名前)
+  'user_name': string (エンドポイントを叩くユーザーの名前),
+  'friend_name': string (エンドポイントを叩くユーザーに自分のuser_idを送ったユーザーの名前)
 }
 ```
+※userとfriendは対等な関係であり、入れ替わってもフレンド登録処理の結果は同じ。
 
 ### フレンド解除
 - `/friend`
 - DELETE
 - フレンド登録を解除する
 ```
-Authorization: Bearer <ユーザー1のアクセストークン>,<ユーザー2のアクセストークン>
+Authorization: Bearer <エンドポイントを叩くユーザーのアクセストークン>
 {
+  'friend_id': str (解除するフレンドのuser_id)
 }
 ```
 ```
 {
-  'user_name_1': string (ユーザー1の名前),
-  'user_name_2': string (ユーザー2の名前)
+  'user_name': string (エンドポイントを叩くユーザーの名前),
+  'friend_name': string (解除されたフレンドの名前)
 }
 ```
+※userとfriendは対等な関係であり、入れ替わってもフレンド登録解除処理の結果は同じ。
 
 ## 借りたいものリスト系
 ### 借りたいものを登録
@@ -156,7 +160,7 @@ Authorization: Bearer <ユーザーのアクセストークン>
 ### 借りたいものリストを取得
 - `/want-to-borrow`
 - GET
-- 指定されたユーザーの借りたいものリストを取得する
+- 指定されたユーザーのフレンドの借りたいものリストを取得する
 ```
 Authorization: Bearer <ユーザーのアクセストークン>
 {
@@ -164,13 +168,16 @@ Authorization: Bearer <ユーザーのアクセストークン>
 ```
 ```
 {
-  'want_to_borrow_list: [
+  <フレンドのuser_id: string>: {
+    'user_name': string (フレンドの名前),
+    'want_to_borrow_list': [
     {
-      'id': int (借りたいもののid),
+      'want_to_borrow_id': int (借りたいもののid),
       'content': string (借りたいもの)
     },
-    ...
-  ]
+    ... ]
+  },
+  ...
 }
 ```
 
