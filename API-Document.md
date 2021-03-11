@@ -44,15 +44,17 @@ Authorization: Bearer <借りた人のアクセストークン>
     'lending_id': int (貸出id),
     'content': string (借りたもの),
     'deadline': Datetime (期限),
-    'owner_name': string (貸した人の名前)
+    'owner_name': string (貸した人の名前),
+    'is_new_user': bool (新規のユーザーだった場合true）
   }
 }
 
 既に紐づけられていた場合
 409 Conflict
 {
-  'status_code': 409
-  'error': 'That lending already　has borrower.'
+  'status_code': 409,
+  'error_code': 'already associated',
+  'error': 'That lending already has borrower.'
 }
 ```
 
