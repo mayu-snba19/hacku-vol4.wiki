@@ -37,11 +37,20 @@ Authorization: Bearer <貸す人のアクセストークン>
 Authorization: Bearer <借りた人のアクセストークン>
 ```
 ```
+正常時
 {
-  'lending_id': int (貸出id),
-  'content': string (借りたもの),
-  'deadline': Datetime (期限),
-  'owner_name': string (貸した人の名前)
+  'status': 'success',
+  'result': {
+    'lending_id': int (貸出id),
+    'content': string (借りたもの),
+    'deadline': Datetime (期限),
+    'owner_name': string (貸した人の名前)
+  }
+}
+
+既に紐づけられていた場合
+{
+  'status': 'already associated'
 }
 ```
 
