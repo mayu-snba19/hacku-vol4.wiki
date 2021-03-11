@@ -49,8 +49,10 @@ Authorization: Bearer <借りた人のアクセストークン>
 }
 
 既に紐づけられていた場合
+409 Conflict
 {
-  'status': 'already associated'
+  'status_code': 409
+  'error': 'That lending already　has borrower.'
 }
 ```
 
