@@ -47,6 +47,10 @@ Authorization: Bearer <貸す人のアクセストークン>
 
 リクエストしたユーザーと異なるユーザーが、既に借主として紐づけられていた場合
 404 Not Found
+{
+  'status_code': 404,
+  'error_code': 'Not Found'
+}
 ```
 
 ### 借りた人登録
