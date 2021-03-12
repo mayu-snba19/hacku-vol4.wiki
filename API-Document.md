@@ -172,9 +172,18 @@ Authorization: Bearer <エンドポイントを叩くユーザーのアクセス
 }
 ```
 ```
+正常時
 {
   'user_name': string (エンドポイントを叩くユーザーの名前),
   'friend_name': string (エンドポイントを叩くユーザーに自分のuser_idを送ったユーザーの名前)
+}
+
+2人のユーザーが既にフレンドだった場合
+409 Conflict
+{
+  'status_code': 409,
+  'error_code': 'Conflict',
+  'error': <エラーメッセージ:string>
 }
 ```
 ※userとfriendは対等な関係であり、入れ替わってもフレンド登録処理の結果は同じ。
@@ -190,9 +199,18 @@ Authorization: Bearer <エンドポイントを叩くユーザーのアクセス
 }
 ```
 ```
+正常時
 {
   'user_name': string (エンドポイントを叩くユーザーの名前),
   'friend_name': string (解除されたフレンドの名前)
+}
+
+2人のユーザーがフレンドじゃなかった場合
+409 Conflict
+{
+  'status_code': 409,
+  'error_code': 'Conflict',
+  'error': <エラーメッセージ:string>
 }
 ```
 ※userとfriendは対等な関係であり、入れ替わってもフレンド登録解除処理の結果は同じ。
