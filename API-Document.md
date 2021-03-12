@@ -29,8 +29,23 @@ Authorization: Bearer <貸す人のアクセストークン>
 }
 ```
 
+### 貸出情報取得
+- `/lending/<貸出id:string>`
+- `GET`
+- 貸出idで指定された貸出情報を取得する
+```
+```
+```
+{
+  'lending_id': int (貸出id),
+  'content': string (借りたもの),
+  'deadline': Datetime (期限),
+  'owner_name': string (貸した人の名前),
+}
+```
+
 ### 借りた人登録
-- `/lending/{貸出id<string>}`
+- `/lending/<貸出id:string>`
 - PUT
 - 貸出idで指定された貸出情報に、借りた人(アクセストークンから取得)を紐付ける.
 ```
