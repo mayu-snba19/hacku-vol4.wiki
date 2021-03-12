@@ -36,13 +36,17 @@ Authorization: Bearer <貸す人のアクセストークン>
 ```
 ```
 ```
+正常時
 {
   'lending_id': int (貸出id),
   'content': string (借りたもの),
   'deadline': Datetime (期限),
   'owner_name': string (貸した人の名前),
-  'is_associated': boolean (借りた人が紐づけられているか)
+  'is_associated': boolean (リクエストしたユーザーが借主として既に紐づけられているか)
 }
+
+リクエストしたユーザーと異なるユーザーが、既に借主として紐づけられていた場合
+404 Not Found
 ```
 
 ### 借りた人登録
