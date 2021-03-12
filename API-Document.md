@@ -41,6 +41,7 @@ Authorization: Bearer <貸す人のアクセストークン>
   'content': string (借りたもの),
   'deadline': Datetime (期限),
   'owner_name': string (貸した人の名前),
+  'is_associated': boolean (借りた人が紐づけられているか)
 }
 ```
 
