@@ -87,7 +87,7 @@ Authorization: Bearer <貸した人のアクセストークン>
                    'lending_id': int (貸出id),
                    'content': string (貸したもの),
                    'deadline': Datetime (期限),
-                   'borrower_name': string (借りた人の名前)
+                   'borrower_name': string (借りた人の名前、まだ紐づけられていない場合は空文字)
                  },
                  ...
                  ]
