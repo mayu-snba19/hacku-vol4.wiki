@@ -37,7 +37,16 @@ Authorization: Bearer <貸す人のアクセストークン>
 Authorization: Bearer <貸した人のアクセストークン>
 ```
 ```
-{}
+正常時
+{
+  'status': 'success'
+}
+
+lending_idの貸し借りが存在しなかった場合
+{
+  'status': 'error',
+  'messsage': <エラーメッセージ:string>
+}
 ```
 
 ### 貸出情報取得
