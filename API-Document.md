@@ -34,9 +34,10 @@ Authorization: Bearer <貸す人のアクセストークン>
 - `PUT`
 - 借りた人にURL送信したことを登録する
 ```
-Authorization: Bearer <借りた人のアクセストークン>
+Authorization: Bearer <貸した人のアクセストークン>
 ```
 ```
+{}
 ```
 
 ### 貸出情報取得
