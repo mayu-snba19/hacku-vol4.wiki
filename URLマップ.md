@@ -2,7 +2,7 @@
 URL | 説明 | 画像 | 補足
 -- | -- | -- | --
 `/` | ローディング画面 | <img src="https://user-images.githubusercontent.com/38308823/110893527-83a5fc80-8339-11eb-9c05-da993a4cd12c.png" width="300px"/> | ログイン済みの場合は`/lending`にリダイレクト
-`/lending` | かしかり記録画面 [*1](#1) | <img src="https://user-images.githubusercontent.com/38308823/110893450-5d805c80-8339-11eb-98bc-0430cc85ab07.png" width="300px"/> | デフォルトで表示する画面
+`/lending` | かしかり記録画面 [*1](#1) | <img src="https://user-images.githubusercontent.com/38308823/110893450-5d805c80-8339-11eb-98bc-0430cc85ab07.png" width="300px"/> | デフォルトで表示する画面。フィルター可能
 `/lending?mode=return` | 返却選択画面 [*1](#1) | <img src="https://user-images.githubusercontent.com/38308823/110893419-4ccfe680-8339-11eb-8465-432054e1ddb0.png" width="300px"/> |  
 `/lending/create` | 貸し出し登録画面 | <img src="https://user-images.githubusercontent.com/38308823/110893020-8a803f80-8338-11eb-9767-0ca7516743fa.png" width="300px"/> |  
 `/borrowing/link` | 貸し出し紐付け画面 | <img src="https://user-images.githubusercontent.com/38308823/110893684-cbc51f00-8339-11eb-888e-615411faf2c5.png" width="300px"/> | 紐付け完了後`/lending`にリダイレクト
