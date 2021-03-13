@@ -266,7 +266,7 @@ Authorization: Bearer <ユーザーのアクセストークン>
 ```
 {
   <フレンドのuser_id: string>: {
-    'user_name': string (フレンドの名前),
+    'name': string (フレンドの名前),
     'want_to_borrow_list': [
     {
       'want_to_borrow_id': int (借りたいもののid),
