@@ -232,7 +232,29 @@ Authorization: Bearer <ユーザーのアクセストークン>
 }
 ```
 
-### 借りたいものリストを取得
+### 自分の借りたいものリストを取得
+- `/want-to-borrow/own`
+- GET
+- アクセストークンから取得したユーザーidの借りたいものリストを取得する
+```
+Authorization: Bearer <ユーザーのアクセストークン>
+{
+}
+```
+```
+{
+  'want_to_borrow_list': [
+    {
+      'want_to_borrow_id': int (借りたいもののid),
+      'content': string (借りたいもの)
+    },
+    ... 
+  ]
+}
+```
+
+
+### フレンドの借りたいものリストを取得
 - `/want-to-borrow`
 - GET
 - 指定されたユーザーのフレンドの借りたいものリストを取得する
